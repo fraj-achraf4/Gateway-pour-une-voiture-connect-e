@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Permettre les connexions TLS/SSL vers HiveMQ Cloud -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Faire confiance aux certificats système -->
+            <certificates src="system"/>
+            <!-- Faire confiance aux certificats utilisateur (pour le dev) -->
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+    
+    <!-- Configuration spécifique pour HiveMQ Cloud -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">hivemq.cloud</domain>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
